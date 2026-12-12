@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTF TPS</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #0b1026;
+    color: #e8ecff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100dvh;
+  }
+  header {
+    width: 100%;
+    max-width: 1100px;
+    padding: 10px 14px 6px;
+  }
+  .fila {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.3rem, 3.2vw, 2rem);
+    color: #ffdc32;
+    letter-spacing: .5px;
+  }
+  a.volver {
+    color: #9fc0ff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  a.volver:hover { text-decoration: underline; }
+  details { margin-top: 6px; font-size: .92rem; line-height: 1.45; }
+  summary { cursor: pointer; color: #c9d4ff; }
+  .controles { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .equipo { flex: 1 1 240px; border-radius: 10px; padding: 8px 10px; }
+  .azul { background: rgba(60, 110, 255, .18); border: 1px solid rgba(60, 110, 255, .55); }
+  .rojo { background: rgba(255, 70, 70, .16); border: 1px solid rgba(255, 70, 70, .55); }
+  kbd {
+    background: #1d2550; border: 1px solid #3a4590; border-bottom-width: 2px;
+    border-radius: 4px; padding: 0 5px; font-size: .85em; font-family: inherit;
+  }
+  p { margin: 4px 0; }
+  main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4px 8px 10px;
+  }
+  /* El juego mide 1920x1080 (16:9). El recuadro usa el espacio que haya
+     sin deformarlo. */
+  iframe {
+    border: 0;
+    border-radius: 8px;
+    background: #000;
+    aspect-ratio: 16 / 9;
+    width: min(100%, calc((100vh - 100px) * 16 / 9));
+    width: min(100%, calc((100dvh - 100px) * 16 / 9));
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="fila">
+      <h1>CTF TPS — Captura la bandera</h1>
+      <a class="volver" href="https://tu-usuario.github.io">← Volver a mi página</a>
+    </div>
+    <details>
+      <summary>Cómo se juega</summary>
+      <p>Haz clic en el recuadro del juego cuando diga <em>«Ready to start ! Please click/touch page»</em>, elige el modo y el nivel. Son dos jugadores en la misma pantalla: roba la bandera enemiga y llévala a tu base. Gana el primero que haga 2 capturas.</p>
+      <div class="controles">
+        <div class="equipo azul"><strong>:V (azul)</strong><br>Mover <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Disparar <kbd>Espacio</kbd> · Recargar <kbd>R</kbd></div>
+        <div class="equipo rojo"><strong>XD (rojo)</strong><br>Mover <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> · Disparar <kbd>Enter</kbd> · Recargar <kbd>P</kbd> o <kbd>+</kbd></div>
+      </div>
+      <p>Si el teclado no responde, haz clic dentro del juego.</p>
+    </details>
+  </header>
+  <main>
+    <!-- El juego compilado con pygbag vive en docs/juego/ -->
+    <iframe src="juego/index.html" title="CTF TPS" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+  </main>
+</body>
+</html>
